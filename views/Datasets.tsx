@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { Dataset, DatasetTemplate } from '../types';
+import { escapeHtml } from '../services/security';
 import { generateSyntheticDataSample } from '../services/geminiService';
 import { Filter, SortAsc, Sparkles, Download, FileText, MessageSquare, Code, Save, FileJson, AlignLeft, Edit3, Plus, Trash2, X, Check, Copy, AlertTriangle, Wand2, Database, MoreHorizontal, Maximize2, CheckCircle2, Search, Table as TableIcon, Eye, Terminal, ChevronRight, RefreshCw, Layers } from 'lucide-react';
 
@@ -392,7 +393,7 @@ export const Datasets: React.FC<DatasetsProps> = ({ datasets }) => {
               const html = (window as any).Prism.highlight(code || '', (window as any).Prism.languages.json, 'json');
               setHighlighted(html);
           } else {
-              setHighlighted(code);
+              setHighlighted(escapeHtml(code || ''));
           }
       }, [code]);
 

@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { AgentConfig } from '../types';
+import { escapeHtml } from '../services/security';
 import { Briefcase, Code, Plus, Save, Trash2, Key, FolderOpen, Bot, FileJson, X, Globe, Database, CheckCircle, Clock, Copy, AlertTriangle, Wand2, Play } from 'lucide-react';
 
 interface AgentsProps {
@@ -93,7 +94,7 @@ const JsonEditor = ({ value, onChange, height = 'h-56' }: { value: string, onCha
             const html = prism.highlight(value || '', prism.languages.json, 'json');
             setHighlightedCode(html + '<br/>'); // br ensures last line visibility
         } else {
-            setHighlightedCode(value);
+            setHighlightedCode(escapeHtml(value || ''));
         }
     }, [value]);
 
