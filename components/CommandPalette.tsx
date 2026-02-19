@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Search, ArrowRight, LayoutDashboard, Activity, Database, Terminal, BookOpen, FlaskConical, BrainCircuit, Bot, MessageSquare, Settings, Zap, Power, Trash2, RefreshCw, Command } from 'lucide-react';
 import { ViewState } from '../types';
 
@@ -25,7 +25,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
   const listRef = useRef<HTMLDivElement>(null);
 
   // Define commands
-  const commands: CommandItem[] = [
+  const commands: CommandItem[] = useMemo(() => [
     // Navigation
     { id: 'nav-dash', label: 'Go to Dashboard', category: 'Navigation', icon: <LayoutDashboard size={16}/>, action: () => onNavigate('dashboard') },
     { id: 'nav-bench', label: 'Go to Benchmarks', category: 'Navigation', icon: <Activity size={16}/>, action: () => onNavigate('benchmarks') },
@@ -43,11 +43,11 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
     { id: 'sys-stop', label: 'Stop All Servers', category: 'System', icon: <Power size={16}/>, action: () => alert('Stopping all services...') },
     { id: 'sys-clear', label: 'Purge Cache', category: 'System', icon: <Trash2 size={16}/>, action: () => alert('Cache cleared.') },
     { id: 'sys-reload', label: 'Reload Environment', category: 'System', icon: <RefreshCw size={16}/>, action: () => window.location.reload() },
-  ];
+  ], [onNavigate]);
 
-  const filteredCommands = commands.filter(cmd => 
+  const filteredCommands = useMemo(() => commands.filter(cmd =>
     cmd.label.toLowerCase().includes(query.toLowerCase())
-  );
+  ), [commands, query]);
 
   // Reset selection when query changes
   useEffect(() => {
